@@ -261,7 +261,7 @@ const YEAR_CHOICES = T.ui.yearChoices;
 function renderYearChips() {
   const box = $('year-chips');
   box.replaceChildren(...YEAR_CHOICES.map(([y, label]) => {
-    const b = el('button', `rounded-full border px-3 py-1.5 text-xs font-bold transition ${y === minYear
+    const b = el('button', `min-h-[40px] rounded-full border px-4 py-2 text-xs font-bold transition ${y === minYear
       ? 'border-sun bg-sun text-ink' : 'border-line text-slate-300 hover:border-white'}`, label);
     b.type = 'button';
     b.dataset.year = String(y);
@@ -342,7 +342,7 @@ function card(c, i, big) {
 
   body.append(EN ? vodButtonsEn(w, big) : vodButtons(w, big));
 
-  const seenBtn = el('button', 'justify-self-end rounded-xl border border-line px-3 py-1.5 text-xs text-mute hover:border-white hover:text-white', T.ui.seenBtn);
+  const seenBtn = el('button', 'justify-self-end min-h-[40px] rounded-xl border border-line px-4 py-2 text-xs text-mute hover:border-white hover:text-white', T.ui.seenBtn);
   seenBtn.type = 'button';
   seenBtn.addEventListener('click', () => replace(i));
   body.append(seenBtn);
